@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كتاب الصلوات</title>
+<style>
+body{font-family:-apple-system,Tahoma,Arial;background:#faf8f2;margin:0;padding:15px;line-height:2}
+h1{text-align:center;color:#7a0000}
+button{padding:10px 14px;margin:4px;border:none;border-radius:10px;background:#7a0000;color:#fff;font-size:16px}
+.card{background:white;border-radius:14px;padding:18px;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.title{font-size:26px;font-weight:bold;color:#7a0000;text-align:center}
+.text{font-size:28px;white-space:pre-wrap}
+textarea,input{width:100%;font-size:20px;margin:8px 0}
+</style>
+</head>
+<body>
+<h1>✠ كتاب الصلوات</h1>
+
+<div style="text-align:center">
+<button onclick="addPrayer()">➕ إضافة صلاة</button>
+<button onclick="font+=2;render()">🔠 تكبير الخط</button>
+<button onclick="document.body.style.background=document.body.style.background=='black'?'#faf8f2':'black';document.body.style.color=document.body.style.color=='white'?'black':'white'">🌙</button>
+</div>
+
+<div id="list"></div>
+
+<script>
+let font=28;
+let prayers=JSON.parse(localStorage.getItem("simple_prayers")||`[
+{"title":"صلاة الشكر بعد التناول","text":"يا روح المسيح قدسني..."},
+{"title":"صلاة التقدمة للحب الإلهي","text":"خذ يا رب واقبل كل حريتي..."},
+{"title":"صلاة أمام أيقونة المصلوب","text":"ها أنا أجثو أمامك يا يسوع الصالح..."},
+{"title":"تكريس الذات للعذراء","text":"يا سلطانتي وأمي، إني أقدم لك ذاتي..."}
+]`);
+
+function save(){localStorage.setItem("simple_prayers",JSON.stringify(prayers));}
+function render(){
+let h="";
+prayers.forEach((p,i)=>{
+h+=`<div class='card'>
+<div class='title'>${p.title}</div>
+<div class='text' style='font-size:${font}px'>${p.text}</div>
+<button onclick='editPrayer(${i})'>تعديل</button>
+</div>`;
+});
+document.getElementById("list").innerHTML=h;
+save();
+}
+function addPrayer(){
+let t=prompt("عنوان الصلاة");
+if(!t)return;
+let x=prompt("نص الصلاة");
+if(!x)return;
+prayers.push({title:t,text:x});
+render();
+}
+function editPrayer(i){
+let x=prompt("عدّل النص",prayers[i].text);
+if(x!==null){prayers[i].text=x;render();}
+}
+render();
+</script>
+</body>
+</html>
